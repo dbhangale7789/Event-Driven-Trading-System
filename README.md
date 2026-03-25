@@ -83,22 +83,22 @@ No engine directly calls another engine.
 ## Project Structure
 
 src/main/java/com/trading/simulator
-│
-├── bootstrap/          # Application entry point, system builder, lifecycle control
-├── market/             # Market simulation and price generation
-├── strategy/           # Strategy implementations and routing
-├── decision/           # Trade decision and risk management
-├── execution/          # Order execution and exchange simulation
-├── pnl/                # Profit & loss tracking and logging
-├── events/             # Event definitions and contracts
-└── util/               # Utility classes
+
+  - bootstrap/          # Application entry point, system builder, lifecycle control
+  - market/             # Market simulation and price generation
+  - strategy/           # Strategy implementations and routing
+  - decision/           # Trade decision and risk management
+  - execution/          # Order execution and exchange simulation
+  - pnl/                # Profit & loss tracking and logging
+  - events/             # Event definitions and contracts
+  - util/               # Utility classes
 
 ---
 
 ## How to Run
 
-Compile: javac -d out (Get-ChildItem -Recurse -Filter *.java src/main/java | ForEach-Object { $_.FullName })
-Run: java -cp out com.trading.simulator.bootstrap.TradingSimulatorApplication
+ - Compile: javac -d out (Get-ChildItem -Recurse -Filter *.java src/main/java | ForEach-Object { $_.FullName })
+ - Run: java -cp out com.trading.simulator.bootstrap.TradingSimulatorApplication
 
 ---
 
