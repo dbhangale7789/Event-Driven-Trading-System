@@ -18,4 +18,28 @@ public record OrderEntity(
     OrderStatus orderStatus,
     Instant createdAt
 ) {
+    @Override
+    public String toString() {
+        return """
+                OrderEntity {
+                    orderId       = %s
+                    simulationId  = %s
+                    clientOrderId = %s
+                    symbol        = %s
+                    orderSide     = %s
+                    quantity      = %d
+                    orderStatus   = %s
+                    createdAt     = %s
+                }
+            """.formatted(
+                orderId,
+                simulationId,
+                clientOrderId,
+                symbol,
+                orderSide,
+                quantity,
+                orderStatus,
+                createdAt
+            );
+    }
 }

@@ -8,4 +8,16 @@ public record StrategySymbolEntity(
     UUID strategyId,
     String symbol
 ) {
+    @Override
+    public String toString() {
+        return """
+                StrategySymbolEntity {
+                    strategyId = %s
+                    symbol     = %s
+                }
+            """.formatted(
+                strategyId,
+                symbol
+            );
+    }
 }

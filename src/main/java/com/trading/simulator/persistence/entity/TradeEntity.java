@@ -13,10 +13,34 @@ public record TradeEntity
     UUID tradeId,
     UUID orderId,
     UUID simulationId,
-    String Symbol,
+    String symbol,
     TradeSide tradeSide,
     BigDecimal executedPrice,
     int executedQuantity,
     Instant executedAt
 ) {
+    @Override
+    public String toString() {
+        return """
+                TradeEntity {
+                    tradeId          = %s
+                    orderId          = %s
+                    simulationId     = %s
+                    symbol           = %s
+                    tradeSide        = %s
+                    executedPrice    = %s
+                    executedQuantity = %d
+                    executedAt       = %s
+                }
+            """.formatted(
+                tradeId,
+                orderId,
+                simulationId,
+                symbol,
+                tradeSide,
+                executedPrice,
+                executedQuantity,
+                executedAt
+            );
+    }
 }

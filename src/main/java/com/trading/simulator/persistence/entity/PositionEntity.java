@@ -13,4 +13,22 @@ public record PositionEntity(
     BigDecimal avgPrice,
     Instant updatedAt
 ) {
+    @Override
+    public String toString() {
+        return """
+                PositionEntity {
+                    simulationId = %s
+                    symbol       = %s
+                    quantity     = %d
+                    avgPrice     = %s
+                    updatedAt    = %s
+                }
+            """.formatted(
+                simulationId,
+                symbol,
+                quantity,
+                avgPrice,
+                updatedAt
+            );
+    }
 }

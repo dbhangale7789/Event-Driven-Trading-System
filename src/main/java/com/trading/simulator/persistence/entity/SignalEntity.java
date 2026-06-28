@@ -15,4 +15,24 @@ public record SignalEntity(
     SignalType signalType,
     Instant createdAt
 ) {
+    @Override
+    public String toString() {
+        return """
+                SignalEntity {
+                    signalId     = %s
+                    simulationId = %s
+                    strategyId   = %s
+                    symbol       = %s
+                    signalType   = %s
+                    createdAt    = %s
+                }
+            """.formatted(
+                signalId,
+                simulationId,
+                strategyId,
+                symbol,
+                signalType,
+                createdAt
+            );
+    }
 }

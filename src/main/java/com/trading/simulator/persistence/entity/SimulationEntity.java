@@ -15,4 +15,22 @@ public record SimulationEntity
     BigDecimal initialCapital,
     SimulationStatus simulationStatus
 ) {
+    @Override
+    public String toString() {
+        return """
+                SimulationEntity {
+                    simulationId     = %s
+                    startTime        = %s
+                    endTime          = %s
+                    initialCapital   = %s
+                    simulationStatus = %s
+                }
+            """.formatted(
+                simulationId,
+                startTime,
+                endTime,
+                initialCapital,
+                simulationStatus
+            );
+    }
 }
