@@ -16,15 +16,19 @@ import com.trading.simulator.persistence.enums.OrderStatus;
 import com.trading.simulator.persistence.mapper.OrderRowMapper;
 import com.trading.simulator.persistence.repository.jdbc.JdbcOrderRepository;
 
+import io.github.cdimascio.dotenv.Dotenv;
+
 public class JdbcOrderRepositoryTest
 {
     public static void main(String[] args) throws InterruptedException {
+        Dotenv dotenv = Dotenv.load();
+
         DatabaseConfig databaseConfig = new DatabaseConfig(
-            "URL",
-            "USERNAME",
-            "PASSWORD",
-            10,
-            2
+            dotenv.get("DB_URL"),
+            dotenv.get("DB_USERNAME"),
+            dotenv.get("DB_PASSWORD"),
+            Integer.parseInt(dotenv.get("DB_MAX_POOL_SIZE")),
+            Integer.parseInt(dotenv.get("DB_MIN_IDLE"))
         );
 
         JdbcOrderRepository jdbcOrderRepository = new JdbcOrderRepository(

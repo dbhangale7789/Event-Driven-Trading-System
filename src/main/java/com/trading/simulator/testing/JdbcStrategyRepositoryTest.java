@@ -12,15 +12,19 @@ import com.trading.simulator.persistence.entity.StrategyEntity;
 import com.trading.simulator.persistence.mapper.StrategyRowMapper;
 import com.trading.simulator.persistence.repository.jdbc.JdbcStrategyRepository;
 
+import io.github.cdimascio.dotenv.Dotenv;
+
 public class JdbcStrategyRepositoryTest
 {
     public static void main(String[] args) throws InterruptedException{
+        Dotenv dotenv = Dotenv.load();
+
         DatabaseConfig databaseConfig = new DatabaseConfig(
-            "URL",
-            "USERNAME",
-            "PASSWORD",
-            10,
-            2
+            dotenv.get("DB_URL"),
+            dotenv.get("DB_USERNAME"),
+            dotenv.get("DB_PASSWORD"),
+            Integer.parseInt(dotenv.get("DB_MAX_POOL_SIZE")),
+            Integer.parseInt(dotenv.get("DB_MIN_IDLE"))
         );
 
         JdbcStrategyRepository jdbcStrategyRepository = new JdbcStrategyRepository(

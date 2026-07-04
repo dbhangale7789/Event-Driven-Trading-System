@@ -16,15 +16,19 @@ import com.trading.simulator.persistence.enums.TradeSide;
 import com.trading.simulator.persistence.mapper.TradeRowMapper;
 import com.trading.simulator.persistence.repository.jdbc.JdbcTradeRepository;
 
+import io.github.cdimascio.dotenv.Dotenv;
+
 public class JdbcTradeRepositoryTest
 {
     public static void main(String[] args) throws InterruptedException {
+        Dotenv dotenv = Dotenv.load();
+
         DatabaseConfig databaseConfig = new DatabaseConfig(
-            "URL",
-            "USERNAME",
-            "PASSWORD",
-            10,
-            2
+            dotenv.get("DB_URL"),
+            dotenv.get("DB_USERNAME"),
+            dotenv.get("DB_PASSWORD"),
+            Integer.parseInt(dotenv.get("DB_MAX_POOL_SIZE")),
+            Integer.parseInt(dotenv.get("DB_MIN_IDLE"))
         );
 
         JdbcTradeRepository jdbcTradeRepository = new JdbcTradeRepository(
