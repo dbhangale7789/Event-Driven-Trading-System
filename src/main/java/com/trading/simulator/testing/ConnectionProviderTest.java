@@ -12,7 +12,7 @@ public class ConnectionProviderTest
 {
     public static void main(String[] args) {
         DatabaseConfig databaseConfig = new DatabaseConfig(
-            "jdbc:postgresql://localhost:5432/dbname",
+            "URL",
             "",
             "",
             10,

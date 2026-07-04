@@ -46,7 +46,7 @@ public final class DatabaseConfig
     public static DatabaseConfig defaultConfiguration()
     {
         return new DatabaseConfig(
-            "jdbc:postgresql://localhost:5432/dbname",
+            "URL",
             "",
             "",
             10,

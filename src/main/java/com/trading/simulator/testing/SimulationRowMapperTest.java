@@ -16,9 +16,9 @@ public class SimulationRowMapperTest
 {
     public static void main(String[] args) {
         DatabaseConfig databaseConfig = new DatabaseConfig(
-            "jdbc:postgresql://localhost:5432/tradingdb",
-            "postgres",
-            "postGres7789",
+            "URL",
+            "USERNAME",
+            "PASSWORD",
             10,
             2
         );
