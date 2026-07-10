@@ -1,0 +1,90 @@
+package com.trading.simulator.simulation;
+
+import com.trading.simulator.decision.TradeDecisionEngine;
+import com.trading.simulator.exchange.Exchange;
+import com.trading.simulator.execution.ExecutionEngine;
+import com.trading.simulator.market.MarketEngine;
+import com.trading.simulator.market.PriceSource;
+import com.trading.simulator.pnl.ExecutionLogger;
+import com.trading.simulator.pnl.PnLEngine;
+import com.trading.simulator.strategy.StrategyEngine;
+
+import java.time.Clock;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.TimeUnit;
+
+public class TradingSimulation
+{
+    private final TradingSimulationConfig config;
+
+    private final MarketEngine marketEngine;
+    private final StrategyEngine strategyEngine;
+    private final TradeDecisionEngine tradeDecisionEngine;
+    private final ExecutionEngine executionEngine;
+    private final Exchange exchange;
+    private final ExecutionLogger executionLogger;
+    private final PnLEngine pnLEngine;
+
+    private final Clock clock;
+    private final PriceSource priceSource;
+    private final ExecutorService strategyExecutor;
+
+    public TradingSimulation(
+            TradingSimulationConfig config,
+
+            MarketEngine marketEngine,
+            StrategyEngine strategyEngine,
+            TradeDecisionEngine tradeDecisionEngine,
+            ExecutionEngine executionEngine,
+            Exchange exchange,
+            ExecutionLogger executionLogger,
+            PnLEngine pnLEngine,
+
+            Clock clock,
+            PriceSource priceSource,
+            ExecutorService strategyExecutor
+    ) {
+        this.config = config;
+
+        this.marketEngine = marketEngine;
+        this.strategyEngine = strategyEngine;
+        this.tradeDecisionEngine = tradeDecisionEngine;
+        this.executionEngine = executionEngine;
+        this.exchange = exchange;
+        this.executionLogger = executionLogger;
+        this.pnLEngine = pnLEngine;
+
+        this.clock = clock;
+        this.priceSource = priceSource;
+        this.strategyExecutor = strategyExecutor;
+    }
+
+    public void start()
+    {
+        marketEngine.start();
+    }
+
+    public void stop() {
+        try {
+            // 1. Stop market engine
+            marketEngine.stop();
+
+            // 2. stop accepting new tasks
+            strategyExecutor.shutdown();
+
+            try {
+                // 3. wait for queued tasks
+                if (!strategyExecutor.awaitTermination(30, TimeUnit.SECONDS))
+                    strategyExecutor.shutdownNow();
+            }
+            catch (InterruptedException e) {
+                strategyExecutor.shutdownNow();
+                Thread.currentThread().interrupt();
+            }
+        }
+        catch (Exception e) {
+            System.err.println("Unable to stop simulation: " + this);
+            e.printStackTrace();
+        }
+    }
+}
