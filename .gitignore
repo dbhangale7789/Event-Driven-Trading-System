@@ -1,5 +1,24 @@
-archive/
-libs/
+### IDE ###
+.idea/
+.vscode/
+
+### Maven build ###
+target/
+
+### vs code build ###
 out/
+
+### Environments ###
+.env
+.env.*
+
+!.env.example
+
+### spring local configuration ###
+src/main/resources/application-local.properties
+
+
+### others ###
+archive/
 screenshots/
 *.class
