@@ -10,11 +10,13 @@ import com.trading.simulator.pnl.PnLEngine;
 import com.trading.simulator.strategy.StrategyEngine;
 
 import java.time.Clock;
+import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
 public class TradingSimulation
 {
+    private final UUID simulationUUID;
     private final TradingSimulationConfig config;
 
     private final MarketEngine marketEngine;
@@ -30,6 +32,7 @@ public class TradingSimulation
     private final ExecutorService strategyExecutor;
 
     public TradingSimulation(
+            UUID simulationUUID,
             TradingSimulationConfig config,
 
             MarketEngine marketEngine,
@@ -44,6 +47,7 @@ public class TradingSimulation
             PriceSource priceSource,
             ExecutorService strategyExecutor
     ) {
+        this.simulationUUID = simulationUUID;
         this.config = config;
 
         this.marketEngine = marketEngine;
@@ -86,5 +90,17 @@ public class TradingSimulation
             System.err.println("Unable to stop simulation: " + this);
             e.printStackTrace();
         }
+    }
+
+    public TradingSimulationConfig getConfig() {
+        return config;
+    }
+
+    public UUID getSimulationUUID() {
+        return simulationUUID;
+    }
+
+    public PriceSource getPriceSource() {
+        return priceSource;
     }
 }
