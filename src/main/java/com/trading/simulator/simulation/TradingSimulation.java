@@ -1,15 +1,21 @@
 package com.trading.simulator.simulation;
 
 import com.trading.simulator.decision.TradeDecisionEngine;
+import com.trading.simulator.events.SymbolConfig;
 import com.trading.simulator.exchange.Exchange;
 import com.trading.simulator.execution.ExecutionEngine;
 import com.trading.simulator.market.MarketEngine;
 import com.trading.simulator.market.PriceSource;
 import com.trading.simulator.pnl.ExecutionLogger;
 import com.trading.simulator.pnl.PnLEngine;
+import com.trading.simulator.simulation.snapshot.PositionSnapshot;
+import com.trading.simulator.simulation.snapshot.SimulationSnapshot;
+import com.trading.simulator.simulation.snapshot.SymbolSnapshot;
 import com.trading.simulator.strategy.StrategyEngine;
 
 import java.time.Clock;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -111,5 +117,15 @@ public class TradingSimulation
 
     public PriceSource getPriceSource() {
         return priceSource;
+    }
+
+    public SimulationSnapshot getSnapshot() {
+        return new SimulationSnapshot(
+                this.getSimulationUUID(),
+                this.getStatus(),
+                pnLEngine.getPortfolioSnapshot(),
+                pnLEngine.getPositionSnapshots(),
+                marketEngine.getSymbolSnapshots()
+        );
     }
 }

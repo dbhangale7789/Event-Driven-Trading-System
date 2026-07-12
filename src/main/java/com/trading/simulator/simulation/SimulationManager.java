@@ -1,5 +1,8 @@
 package com.trading.simulator.simulation;
 
+import com.trading.simulator.exception.SimulationNotFoundException;
+import com.trading.simulator.simulation.snapshot.SimulationSnapshot;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -65,8 +68,23 @@ public class SimulationManager
         return true;
     }
 
-    public TradingSimulation getSimulation(UUID uuid) {
-        return tradingSimulations.get(uuid);
+    public SimulationSnapshot getSimulationSnapshot(UUID simulationId) {
+        TradingSimulation simulation = tradingSimulations.get(simulationId);
+
+        if (simulation == null) {
+            throw new SimulationNotFoundException(simulationId);
+        }
+        return simulation.getSnapshot();
+    }
+
+    public TradingSimulation getSimulation(UUID simulationId) {
+        TradingSimulation simulation = tradingSimulations.get(simulationId);
+
+        if (simulation == null) {
+            throw new SimulationNotFoundException(simulationId);
+        }
+
+        return simulation;
     }
 
     public List<TradingSimulation> getAllSimulations() {

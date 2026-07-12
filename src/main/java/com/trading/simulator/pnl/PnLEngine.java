@@ -4,12 +4,16 @@
 package com.trading.simulator.pnl;
 
 import java.text.DecimalFormat;
+import java.util.ArrayList;
 import java.util.HashMap;
 
+import java.util.List;
 import java.util.Map;
 
 import com.trading.simulator.events.Side;
 import com.trading.simulator.exchange.Fill;
+import com.trading.simulator.simulation.snapshot.PortfolioSnapshot;
+import com.trading.simulator.simulation.snapshot.PositionSnapshot;
 
 public final class PnLEngine implements FillListener
 {
@@ -19,15 +23,13 @@ public final class PnLEngine implements FillListener
 
     private static final DecimalFormat DF = new DecimalFormat("#,##0.00");
 
-    public PnLEngine(double initialCapital, double feeRate)
-    {
+    public PnLEngine(double initialCapital, double feeRate) {
         this.account = new AccountState(initialCapital);
         this.feeRate = feeRate;
     }
 
     @Override
-    public void onFill(Fill fill)
-    {
+    public void onFill(Fill fill) {
         String symbol = fill.symbol();
         int qty = fill.filledQty();
         double price = fill.price();
@@ -126,8 +128,7 @@ public final class PnLEngine implements FillListener
         logState(fill, position, fee);
     }
 
-    private void logState(Fill fill, Position position, double fee)
-    {
+    private void logState(Fill fill, Position position, double fee) {
         System.out.println("────────────────────────────────────────");
         System.out.println("[PNL UPDATE]");
         System.out.println("Symbol           : " + fill.symbol());
@@ -142,5 +143,31 @@ public final class PnLEngine implements FillListener
         // System.out.println("Account Capital  : " + account.currentCapital);      // Default JVM display
         System.out.println("Account Capital  : " + DF.format(account.currentCapital));
         System.out.println("────────────────────────────────────────");
+    }
+
+    public PortfolioSnapshot getPortfolioSnapshot() {
+        return new PortfolioSnapshot(
+                account.currentCapital,
+                account.totalRealizedPnL,
+                account.totalFeesPaid
+        );
+    }
+
+    public List<PositionSnapshot> getPositionSnapshots() {
+        List<PositionSnapshot> positionSnapshots = new ArrayList<>();
+
+        for (Position pos: positions.values())
+        {
+            positionSnapshots.add(
+                    new PositionSnapshot(
+                            pos.symbol,
+                            pos.netQty,
+                            pos.avgEntryPrice,
+                            pos.realizedPnL
+                    )
+            );
+        }
+
+        return positionSnapshots;
     }
 }

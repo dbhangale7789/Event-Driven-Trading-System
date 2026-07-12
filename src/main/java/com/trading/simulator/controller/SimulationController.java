@@ -2,6 +2,7 @@ package com.trading.simulator.controller;
 
 import com.trading.simulator.dto.request.CreateSimulationRequest;
 import com.trading.simulator.dto.response.SimulationResponse;
+import com.trading.simulator.dto.response.SimulationSnapshotResponse;
 import com.trading.simulator.exception.SimulationNotFoundException;
 import com.trading.simulator.service.SimulationService;
 import jakarta.validation.Valid;
@@ -31,6 +32,12 @@ public class SimulationController
     @GetMapping("/{simulationId}")
     public ResponseEntity<SimulationResponse> getSimulation(@PathVariable UUID simulationId) {
         SimulationResponse response = simulationService.getSimulation(simulationId);
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/{simulationId}/snapshot")
+    public ResponseEntity<SimulationSnapshotResponse> getSimulationSnapshot(@PathVariable UUID simulationId) {
+        SimulationSnapshotResponse response = simulationService.getSimulationSnapshot(simulationId);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 

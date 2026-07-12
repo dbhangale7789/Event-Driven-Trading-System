@@ -8,6 +8,7 @@
 
 package com.trading.simulator.market;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -19,6 +20,7 @@ import java.util.function.Consumer;
 
 import com.trading.simulator.events.SymbolConfig;
 import com.trading.simulator.events.SymbolEvent;
+import com.trading.simulator.simulation.snapshot.SymbolSnapshot;
 
 public class MarketEngine
 {
@@ -30,8 +32,7 @@ public class MarketEngine
     private ExecutorService executorService;
     private Map<String, Future<?>> runningTasks;
 
-    public MarketEngine(List<SymbolConfig> symbolConfigs, int noOfSymbols, Consumer<SymbolEvent> onTick, PriceSource marketPriceStore)
-    {
+    public MarketEngine(List<SymbolConfig> symbolConfigs, int noOfSymbols, Consumer<SymbolEvent> onTick, PriceSource marketPriceStore) {
         this.symbolConfigs = symbolConfigs;
         this.onTick = onTick;
         this.marketPriceStore = marketPriceStore;
@@ -39,8 +40,7 @@ public class MarketEngine
         runningTasks = new ConcurrentHashMap<>();
     }
 
-    public void start()
-    {
+    public void start() {
         executorService = Executors.newFixedThreadPool(noOfSymbols);
 
         for(int i=0; i<noOfSymbols; i++)
@@ -51,8 +51,7 @@ public class MarketEngine
         }
     }
 
-    public void stop()
-    {
+    public void stop() {
         // 1. Interrupt all running tasks
         for (Future<?> future : runningTasks.values())
         {
@@ -72,5 +71,19 @@ public class MarketEngine
             executorService.shutdownNow();
             Thread.currentThread().interrupt();
         }
+    }
+
+    public List<SymbolSnapshot>  getSymbolSnapshots() {
+        List<SymbolSnapshot> symbolSnapshots = new ArrayList<>();
+
+        for (SymbolConfig symbolConfig: symbolConfigs)
+        {
+            String symbol = symbolConfig.symbol();
+            double currPrice = marketPriceStore.getCurrentPrice(symbol);
+
+            symbolSnapshots.add(new SymbolSnapshot(symbol, currPrice));
+        }
+
+        return symbolSnapshots;
     }
 }
