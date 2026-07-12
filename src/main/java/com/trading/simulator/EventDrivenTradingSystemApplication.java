@@ -9,5 +9,4 @@ public class EventDrivenTradingSystemApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(EventDrivenTradingSystemApplication.class, args);
 	}
-
 }
