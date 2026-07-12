@@ -18,6 +18,7 @@ public class TradingSimulation
 {
     private final UUID simulationUUID;
     private final TradingSimulationConfig config;
+    private SimulationStatus status;
 
     private final MarketEngine marketEngine;
     private final StrategyEngine strategyEngine;
@@ -34,6 +35,7 @@ public class TradingSimulation
     public TradingSimulation(
             UUID simulationUUID,
             TradingSimulationConfig config,
+            SimulationStatus status,
 
             MarketEngine marketEngine,
             StrategyEngine strategyEngine,
@@ -49,6 +51,7 @@ public class TradingSimulation
     ) {
         this.simulationUUID = simulationUUID;
         this.config = config;
+        this.status = status;
 
         this.marketEngine = marketEngine;
         this.strategyEngine = strategyEngine;
@@ -63,12 +66,15 @@ public class TradingSimulation
         this.strategyExecutor = strategyExecutor;
     }
 
-    public void start()
-    {
+    public void start() {
+        if (status == SimulationStatus.RUNNING) {return;}
         marketEngine.start();
+        status = SimulationStatus.RUNNING;
     }
 
     public void stop() {
+        if (status == SimulationStatus.STOPPED) {return;}
+
         try {
             // 1. Stop market engine
             marketEngine.stop();
@@ -85,6 +91,7 @@ public class TradingSimulation
                 strategyExecutor.shutdownNow();
                 Thread.currentThread().interrupt();
             }
+            status = SimulationStatus.STOPPED;
         }
         catch (Exception e) {
             System.err.println("Unable to stop simulation: " + this);
@@ -95,6 +102,8 @@ public class TradingSimulation
     public TradingSimulationConfig getConfig() {
         return config;
     }
+
+    public SimulationStatus getStatus() { return status; }
 
     public UUID getSimulationUUID() {
         return simulationUUID;

@@ -222,6 +222,7 @@ public class SimulationFactory
         return new TradingSimulation(
                 UUID.randomUUID(),
                 tradingSimulationConfig,
+                SimulationStatus.CREATED,
 
                 marketEngine,
                 strategyEngine,

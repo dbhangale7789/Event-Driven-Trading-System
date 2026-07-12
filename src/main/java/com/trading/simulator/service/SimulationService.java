@@ -23,19 +23,17 @@ public class SimulationService {
     private SimulationResponse toResponse(TradingSimulation simulation){
         return new SimulationResponse(
                 simulation.getSimulationUUID(),
+                simulation.getStatus(),
                 simulation.getConfig().symbols().size(),
                 simulation.getConfig().initialCapital()
         );
     }
 
-    public SimulationResponse createSimulation(CreateSimulationRequest request)
-    {
+    public SimulationResponse createSimulation(CreateSimulationRequest request) {
         TradingSimulationConfig config = DefaultTradingSimulationConfig.create();
         UUID id = simulationManager.createSimulation(config);
 
         TradingSimulation simulation = simulationManager.getSimulation(id);
-
-        simulationManager.startSimulation(id);
 
         return toResponse(simulation);
     }
@@ -48,6 +46,18 @@ public class SimulationService {
         }
 
         return toResponse(simulation);
+    }
+
+    public boolean startSimulation(UUID simulationId){
+        return simulationManager.startSimulation(simulationId);
+    }
+
+    public boolean stopSimulation(UUID simulationId){
+        return simulationManager.stopSimulation(simulationId);
+    }
+
+    public boolean deleteSimulation(UUID simulationId){
+        return simulationManager.deleteSimulation(simulationId);
     }
 
     public List<SimulationResponse> getSimulations(){

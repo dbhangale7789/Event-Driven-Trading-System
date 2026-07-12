@@ -2,6 +2,7 @@ package com.trading.simulator.controller;
 
 import com.trading.simulator.dto.request.CreateSimulationRequest;
 import com.trading.simulator.dto.response.SimulationResponse;
+import com.trading.simulator.exception.SimulationNotFoundException;
 import com.trading.simulator.service.SimulationService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -37,9 +38,41 @@ public class SimulationController
     public ResponseEntity<SimulationResponse> createSimulation(
             @Valid
             @RequestBody CreateSimulationRequest request
-    )
-    {
+    ) {
         SimulationResponse response = simulationService.createSimulation(request);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/{simulationId}/start")
+    public ResponseEntity<Void> startSimulation(@PathVariable UUID simulationId) {
+        boolean started = simulationService.startSimulation(simulationId);
+
+        if (!started) {
+            throw new SimulationNotFoundException(simulationId);
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PostMapping("/{simulationId}/stop")
+    public ResponseEntity<Void> stopSimulation(@PathVariable UUID simulationId) {
+        boolean stopped = simulationService.stopSimulation(simulationId);
+
+        if (!stopped) {
+            throw new SimulationNotFoundException(simulationId);
+        }
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{simulationId}")
+    public ResponseEntity<Void> deleteSimulation(@PathVariable UUID simulationId) {
+        boolean deleted = simulationService.deleteSimulation(simulationId);
+
+        if (!deleted) {
+            throw new SimulationNotFoundException(simulationId);
+        }
+
+        return ResponseEntity.noContent().build();
     }
 }

@@ -32,6 +32,8 @@ public class SimulationManager
             return false;
         }
 
+        if (simulation.getStatus() == SimulationStatus.RUNNING) { return true; }
+
         simulation.start();
         return true;
     }
@@ -42,6 +44,8 @@ public class SimulationManager
         if (simulation == null) {
             return false;
         }
+
+        if (simulation.getStatus() == SimulationStatus.STOPPED) { return true; }
 
         simulation.stop();
         return true;
@@ -54,7 +58,8 @@ public class SimulationManager
             return false;
         }
 
-        simulation.stop();
+        if (simulation.getStatus() != SimulationStatus.STOPPED){ simulation.stop(); }
+
         tradingSimulations.remove(simulationUUID);
 
         return true;
