@@ -6,6 +6,6 @@ public class SimulationNotFoundException extends RuntimeException
 {
     public SimulationNotFoundException(UUID simulationId)
     {
-        super("Simulation Not Found with Id:" + simulationId);
+        super("Simulation " + simulationId + " does not exist.");
     }
 }

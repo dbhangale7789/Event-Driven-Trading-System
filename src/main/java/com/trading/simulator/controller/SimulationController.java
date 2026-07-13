@@ -5,6 +5,7 @@ import com.trading.simulator.dto.response.SimulationResponse;
 import com.trading.simulator.dto.response.SimulationSnapshotResponse;
 import com.trading.simulator.exception.SimulationNotFoundException;
 import com.trading.simulator.service.SimulationService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
+@Tag(name = "Simulation API")
 @RestController
 @RequestMapping("/simulations")
 public class SimulationController

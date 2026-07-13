@@ -10,7 +10,7 @@ import java.util.UUID;
 
 public record SimulationSnapshotResponse(
         UUID simulationId,
-        SimulationStatus status,
+        SimulationStatus simulationStatus,
 
         PortfolioSnapshot portfolio,
 
